@@ -4,7 +4,7 @@ const dotenv = require('dotenv')
 dotenv.config({path:'./.env'})
 const cors = require ('cors')
 const Company = require("./model/company");
-
+const placementsRoutes = require("./routes/placements");
 
 app = express()
 app.use(cors( {
@@ -64,7 +64,7 @@ app.delete("/data/:id", async (req, res) => {
   res.json({ message: "Deleted successfully" });
 });
 
-
+app.use("/api/placements/y22", placementsRoutes);
 
 const port = process.env.PORT ||5000   
 app.listen(port,()=>{
